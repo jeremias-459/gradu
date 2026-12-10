@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Felicidades por tu graduación, Rocío! 🎓✨</title>
+  <meta name="description" content="Un detalle interactivo muy especial para celebrar tu graduación universitaria, Rocío." />
+  <meta property="og:title" content="¡Lo lograste, Rocío! 🎓 Tienes un regalo de graduación" />
+  <meta property="og:description" content="Ábrelo cuando tengas un momento. Hecho con mucho orgullo y cariño para celebrar tu gran logro." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#071714" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Lienzo de animaciones: polvo dorado, confeti, birretes voladores y fuegos artificiales -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Luces suaves de fondo -->
+  <div class="ambient-glows" aria-hidden="true">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+  </div>
+
+  <!-- Barra superior -->
+  <header class="top-bar">
+    <div class="progress-dots" id="progress-dots" aria-label="Progreso de la experiencia">
+      <span class="dot active" data-step="0" title="Inicio"></span>
+      <span class="dot" data-step="1" title="El camino"></span>
+      <span class="dot" data-step="2" title="Tus medallas"></span>
+      <span class="dot" data-step="3" title="Carta y diploma"></span>
+      <span class="dot" data-step="4" title="Celebración"></span>
+    </div>
+
+    <button id="audio-toggle" class="icon-btn" type="button" aria-label="Activar o silenciar melodía" title="Sonido ambiental">
+      <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg class="icon-sound-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+  </header>
+
+  <main class="stage">
+    <!-- ESCENA 1: PORTADA + PERGAMINO INTERACTIVO -->
+    <section id="scene-intro" class="scene active" aria-labelledby="intro-heading">
+      <div class="intro-wrapper">
+        <p class="eyebrow fade-in-up" id="intro-eyebrow">GRADUACIÓN UNIVERSITARIA · PROMOCIÓN 2026</p>
+        <h1 id="intro-heading" class="hero-title fade-in-up delay-1">
+          ¡Lo lograste, <span id="grad-name-hero" class="gold-text">Rocío</span>!
+        </h1>
+        <p class="subtitle fade-in-up delay-2" id="intro-subtitle">
+          Cada desvelo, cada esfuerzo y cada meta cumplida te trajeron hasta este momento inolvidable.
+        </p>
+
+        <div class="scroll-stage fade-in-up delay-3">
+          <button id="scroll-btn" class="scroll-container" type="button" aria-label="Desatar pergamino de graduación">
+            <div class="scroll-aura"></div>
+
+            <!-- Birrete animado flotando sobre el pergamino -->
+            <div class="cap-badge" aria-hidden="true">🎓</div>
+
+            <!-- Pergamino enrollado con cinta dorada -->
+            <div class="diploma-scroll">
+              <div class="scroll-roll left"></div>
+              <div class="scroll-body">
+                <span class="scroll-ornament">✦ HONOR AL MÉRITO ✦</span>
+                <span class="scroll-recipient" id="scroll-recipient">Rocío</span>
+                <span class="scroll-sub" id="scroll-sub">Futura Graduada</span>
+              </div>
+              <div class="scroll-roll right"></div>
+              <div class="scroll-ribbon">
+                <div class="ribbon-seal">★</div>
+              </div>
+            </div>
+          </button>
+          <p class="tap-hint">Toca el pergamino para desatar la cinta</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESCENA 2: EL CAMINO UNIVERSITARIO -->
+    <section id="scene-journey" class="scene" aria-labelledby="journey-heading">
+      <div class="scene-content">
+        <p class="eyebrow">TU HISTORIA UNIVERSITARIA</p>
+        <h2 id="journey-heading" class="section-title">Todo lo que superaste para llegar aquí</h2>
+        <p class="section-subtitle">Recorre cada etapa de este gran camino que hoy coronas con orgullo.</p>
+
+        <div class="milestone-carousel">
+          <button id="prev-milestone" class="carousel-nav" type="button" aria-label="Etapa anterior">‹</button>
+          <div id="milestone-card-slot" class="milestone-card-slot"></div>
+          <button id="next-milestone" class="carousel-nav" type="button" aria-label="Siguiente etapa">›</button>
+        </div>
+
+        <div id="milestone-indicators" class="milestone-indicators" aria-hidden="true"></div>
+
+        <div class="scene-actions">
+          <button id="to-medals-btn" class="btn-primary" type="button">
+            <span>Descubrir tus medallas de honor</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESCENA 3: MEDALLAS DE HONOR (MINIJUEGO INTERACTIVO) -->
+    <section id="scene-medals" class="scene" aria-labelledby="medals-heading">
+      <div class="scene-content">
+        <p class="eyebrow">CUADRO DE HONOR</p>
+        <h2 id="medals-heading" class="section-title">Lo que más admiro de ti</h2>
+        <p class="section-subtitle">
+          Toca cada medalla dorada para revelar tu reconocimiento (<span id="medal-counter">0</span>/<span id="medal-total">5</span>).
+        </p>
+
+        <div class="medals-grid" id="medals-grid"></div>
+
+        <div class="medal-message-box glass-card" id="medal-message-box" aria-live="polite">
+          <span class="medal-badge" id="medal-badge">✦ Toca una medalla</span>
+          <p id="medal-message-text">Cada insignia representa una de las razones por las que estoy tan orgulloso de verte graduar.</p>
+        </div>
+
+        <div class="scene-actions">
+          <button id="to-letter-btn" class="btn-primary locked" type="button">
+            <span id="to-letter-label">Descubre al menos 3 medallas 🏅</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESCENA 4: DIPLOMA HONORÍFICO Y CARTA -->
+    <section id="scene-letter" class="scene" aria-labelledby="letter-heading">
+      <div class="scene-content letter-layout">
+        <!-- Mini Diploma Honorífico -->
+        <div class="honor-diploma glass-card">
+          <div class="diploma-border">
+            <p class="diploma-kicker">CERTIFICADO DE ORGULLO INFINITO</p>
+            <p class="diploma-granted">Se otorga con todo cariño a</p>
+            <h3 class="diploma-name" id="diploma-name">Rocío</h3>
+            <p class="diploma-career" id="diploma-career">Por culminar con éxito su carrera universitaria</p>
+            <div class="diploma-meta">
+              <span id="diploma-promo">Promoción 2026</span>
+              <span>•</span>
+              <span id="diploma-uni">Con honores en perseverancia</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carta personal -->
+        <article class="letter-paper glass-card">
+          <div class="letter-ornament">✦ PARA TI, EN ESTE GRAN DÍA ✦</div>
+          <h2 id="letter-heading" class="letter-salutation">Querida Rocío,</h2>
+          <div id="letter-body" class="letter-body"></div>
+          <div class="letter-footer">
+            <p class="letter-closing" id="letter-closing">Con toda mi admiración y cariño,</p>
+            <p class="letter-signature" id="letter-signature">Tu amigo</p>
+            <p class="letter-date" id="letter-date">Diciembre 2026</p>
+          </div>
+          <button id="skip-typewriter" class="text-link-btn" type="button">Mostrar carta completa</button>
+        </article>
+
+        <div class="scene-actions">
+          <button id="to-finale-btn" class="btn-primary" type="button">
+            <span>¡A lanzar el birrete al cielo!</span>
+            <span>🎓</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESCENA 5: GRAN FINAL · LANZA EL BIRRETE Y BRINDA POR TU FUTURO -->
+    <section id="scene-finale" class="scene" aria-labelledby="finale-heading">
+      <div class="scene-content finale-content">
+        <p class="eyebrow">EL COMIENZO DE UNA GRAN ETAPA</p>
+        <h2 id="finale-heading" class="finale-title">
+          ¡Felicidades, <span class="gold-text" id="finale-name">Rocío</span>! 🎓
+        </h2>
+        <p id="finale-message" class="finale-subtitle">
+          Hoy cierras un capítulo increíble y abres las puertas a todo lo grande que te espera. ¡El mundo es tuyo!
+        </p>
+
+        <!-- Botón interactivo principal para lanzar birretes -->
+        <div class="toss-panel glass-card">
+          <button id="toss-cap-btn" class="btn-primary btn-toss" type="button">
+            <span>🎓 Lanzar birrete al cielo</span>
+          </button>
+          <p class="toss-stats">
+            Birretes lanzados en tu honor: <strong id="cap-count" class="gold-text">0</strong>
+          </p>
+        </div>
+
+        <!-- Deseo / Meta para su nueva etapa profesional -->
+        <form id="dream-form" class="dream-form glass-card" autocomplete="off">
+          <label for="dream-input" class="dream-label">Escribe una meta o sueño para tu nueva etapa profesional ✨</label>
+          <div class="dream-input-row">
+            <input
+              id="dream-input"
+              type="text"
+              maxlength="70"
+              placeholder="Ej: Mi primer gran proyecto, viajar, seguir creciendo..."
+              required
+            />
+            <button type="submit" class="btn-primary btn-compact">Brindar</button>
+          </div>
+          <p id="dream-feedback" class="dream-feedback" aria-live="polite"></p>
+        </form>
+
+        <p class="celebration-tip">💡 Toca cualquier parte de la pantalla para lanzar confeti dorado y fuegos artificiales</p>
+
+        <div class="finale-actions">
+          <button id="confetti-cannon-btn" class="btn-secondary" type="button">🎉 Lluvia de confeti</button>
+          <button id="restart-btn" class="btn-secondary" type="button">↺ Ver desde el inicio</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/canvas.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
